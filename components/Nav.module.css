@@ -1,0 +1,115 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding-block: var(--space-3);
+}
+
+.brand {
+  margin-right: auto;
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  line-height: 0;
+}
+
+.mark img {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.links a {
+  font-size: var(--text-base);
+  text-decoration: none;
+  color: color-mix(in srgb, var(--color-text) 85%, transparent);
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+.links a:hover {
+  color: var(--color-accent-700);
+}
+
+.cta {
+  display: inline-flex;
+}
+
+.toggle {
+  display: none;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.panel {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .links {
+    display: none;
+  }
+  .cta {
+    display: none;
+  }
+  .toggle {
+    display: inline-flex;
+  }
+  .panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--duration-slow) var(--ease-standard);
+    border-top: 1px solid transparent;
+  }
+  .panelOpen {
+    grid-template-rows: 1fr;
+    border-top-color: var(--color-divider);
+  }
+  .panelInner {
+    overflow: hidden;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+  }
+  .panelInner a {
+    padding: var(--space-2) 0;
+    font-size: var(--text-lg);
+    text-decoration: none;
+    color: var(--color-text);
+  }
+  .panelInner a:hover,
+  .panelInner a:focus-visible {
+    color: var(--color-accent-700);
+  }
+  .panelCta {
+    margin-top: var(--space-2);
+  }
+}

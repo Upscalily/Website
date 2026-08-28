@@ -1,0 +1,102 @@
+.offers {
+  padding-block: var(--space-16) var(--space-24);
+}
+
+.heading {
+  font-size: var(--text-2xl);
+  max-width: 22ch;
+  margin-bottom: var(--space-12);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+.card {
+  padding: var(--space-8);
+}
+
+.cardHead {
+  margin-bottom: var(--space-4);
+}
+
+.eyebrow {
+  display: block;
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-700);
+  margin-bottom: var(--space-3);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.price {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: var(--text-3xl);
+  font-feature-settings: "tnum" 1;
+  line-height: 1;
+}
+
+.name {
+  font-size: var(--text-xl);
+}
+
+.forWhom {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+}
+
+.description {
+  margin-block: var(--space-4);
+  font-size: var(--text-base);
+  line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 82%, transparent);
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block: var(--space-6);
+}
+
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+}
+
+.features svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--color-accent-700);
+}
+
+.note {
+  margin-top: var(--space-8);
+  text-align: center;
+  font-size: var(--text-base);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+
+.note a {
+  color: var(--color-accent-700);
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
