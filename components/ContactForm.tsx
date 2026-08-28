@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { site } from "@/lib/site";
+import { site, web3FormsAccessKey } from "@/lib/site";
 import styles from "./ContactForm.module.css";
 
 const SERVICE_OPTIONS = [
@@ -40,6 +40,8 @@ export default function ContactForm() {
   });
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
     const requestedService = new URLSearchParams(window.location.search).get("service");
@@ -67,7 +69,7 @@ export default function ContactForm() {
     return next;
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const validationErrors = validate(values);
     setErrors(validationErrors);
@@ -79,23 +81,43 @@ export default function ContactForm() {
     const serviceLabel =
       SERVICE_OPTIONS.find((option) => option.id === values.service)?.label ?? "Not sure";
 
-    const subject = `New project inquiry — ${serviceLabel}`;
-    const bodyLines = [
-      `Name: ${values.name}`,
-      `Email: ${values.email}`,
-      values.practice ? `Practice: ${values.practice}` : null,
-      values.website ? `Current website: ${values.website}` : null,
-      `Interested in: ${serviceLabel}`,
-      "",
-      values.message,
-    ].filter((line): line is string => line !== null);
+    setSubmitting(true);
+    setSubmitError(null);
 
-    const mailto = `mailto:${site.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: web3FormsAccessKey,
+          subject: `New project inquiry — ${serviceLabel}`,
+          from_name: site.name,
+          name: values.name,
+          email: values.email,
+          practice: values.practice || undefined,
+          current_website: values.website || undefined,
+          interested_in: serviceLabel,
+          message: values.message,
+        }),
+      });
 
-    window.location.href = mailto;
-    setSubmitted(true);
+      const result = await response.json();
+
+      if (!result.success) {
+        throw new Error(result.message || "Something went wrong. Please try again.");
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        "We couldn't send that. Please try again, or email us directly."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function handleReset() {
@@ -109,22 +131,23 @@ export default function ContactForm() {
     });
     setErrors({});
     setSubmitted(false);
+    setSubmitError(null);
   }
 
   if (submitted) {
     return (
       <div className={styles.success} role="status">
-        <h2>Almost there</h2>
+        <h2>Message sent</h2>
         <p>
-          Your email client should have opened with your message pre-filled. Review it and hit
-          send — that&rsquo;s what actually reaches us.
+          Thanks for reaching out — we&rsquo;ll reply directly to {values.email || "your email"}{" "}
+          shortly.
         </p>
         <p>
-          Didn&rsquo;t open? Email us directly at{" "}
+          Prefer to write directly?{" "}
           <a href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
         <button type="button" className={`btn btn-secondary ${styles.resetBtn}`} onClick={handleReset}>
-          Fill out the form again
+          Send another message
         </button>
       </div>
     );
@@ -233,12 +256,18 @@ export default function ContactForm() {
         )}
       </div>
 
+      {submitError && (
+        <p className="field-error" role="alert">
+          {submitError}
+        </p>
+      )}
+
       <div className={styles.submitRow}>
-        <button type="submit" className="btn btn-primary">
-          Send message
+        <button type="submit" className="btn btn-primary" disabled={submitting}>
+          {submitting ? "Sending…" : "Send message"}
         </button>
         <p className={styles.fallback}>
-          This opens your email client. Prefer to write directly?{" "}
+          Prefer to write directly?{" "}
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       </div>

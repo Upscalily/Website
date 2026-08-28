@@ -7,6 +7,8 @@ export const site = {
   tagline: "Websites for therapists, counsellors & private practitioners.",
 };
 
+export const web3FormsAccessKey = "2502115b-5aca-4626-bad1-b59b671d5664";
+
 export const navLinks = [
   { href: "/#offers", label: "Offers" },
   { href: "/#process", label: "Process" },
