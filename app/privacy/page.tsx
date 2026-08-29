@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="August 26, 2026">
+    <LegalPage title="Privacy policy" updated="August 30, 2026">
       <h2>What we collect</h2>
       <p>
         When you use the contact form on this site, we ask for your name, email address, and any
@@ -35,8 +35,21 @@ export default function PrivacyPage() {
 
       <h2>Cookies &amp; tracking</h2>
       <p>
-        This site does not use cookies or third-party analytics or advertising trackers. It is a
-        static, informational website.
+        This site uses Google Analytics (GA4) to understand how visitors find and use the site —
+        for example, which pages are viewed and how visitors arrived here. Google Analytics sets
+        cookies and collects information such as your approximate location, device and browser
+        type, and pages visited. We don&rsquo;t use this data to identify you personally, and we
+        don&rsquo;t use advertising trackers or sell data to third parties.
+      </p>
+      <p>
+        Analytics only runs if you accept it in the cookie banner shown on your first visit. You
+        can change your choice at any time by clearing your browser&rsquo;s site data for this
+        domain, which will show the banner again. You can read Google&rsquo;s own privacy
+        practices at{" "}
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+          policies.google.com/privacy
+        </a>
+        .
       </p>
 
       <h2>Your rights</h2>

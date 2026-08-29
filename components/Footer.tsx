@@ -13,8 +13,8 @@ export default function Footer() {
               <Image
                 src="/images/logo-wordmark.png"
                 alt="Upscalily"
-                width={124}
-                height={44}
+                width={248}
+                height={88}
               />
             </span>
           </Link>
