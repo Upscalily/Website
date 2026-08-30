@@ -9,9 +9,17 @@ type WorkItem = {
   title: string;
   description: string;
   image: string;
+  href: string;
 };
 
-const workItems: WorkItem[] = [];
+const workItems: WorkItem[] = [
+  {
+    title: "Swati Kulkarni",
+    description: "HR advisory & career counselling",
+    image: "/images/work/swati-kulkarni.jpg",
+    href: "https://www.swatikulkarni.pro",
+  },
+];
 
 export default function Work() {
   const placeholders = Array.from({ length: 3 - workItems.length });
@@ -20,19 +28,31 @@ export default function Work() {
     <section id="work" className={`container ${styles.work}`}>
       <div className={styles.head}>
         <span className="kicker">Selected work</span>
-        <h2 className={styles.heading}>Recent projects will live here.</h2>
+        <h2 className={styles.heading}>Recent projects.</h2>
         <p className={styles.body}>
-          This section is reserved for practice websites as they launch. Check back soon — or get
-          in touch and be one of the first.
+          A few sites we&apos;ve shipped so far, with more launching soon. Get in touch and be one
+          of the next.
         </p>
       </div>
 
       <div className={styles.frames}>
         {workItems.map((item) => (
-          <figure key={item.title} className="plate">
-            <Image src={item.image} alt={item.title} width={640} height={480} />
-            <figcaption>{item.title}</figcaption>
-          </figure>
+          <Link
+            key={item.title}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.piece}
+          >
+            <figure className="plate">
+              <Image src={item.image} alt={item.title} width={640} height={480} />
+              <figcaption>
+                {item.title}
+                <br />
+                {item.description}
+              </figcaption>
+            </figure>
+          </Link>
         ))}
         {placeholders.map((_, i) => (
           <div key={i} className={styles.frame} aria-hidden="true">
